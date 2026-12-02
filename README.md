@@ -85,6 +85,25 @@ colors; drag to rotate, scroll to zoom).
 
 **▶ [Open the interactive 3-D view](https://riken-bcil.github.io/bcil/)** 
 
+## Bayesian lesion-symptom mapping
+
+`bcil_blsm.sh` compares lesion frequency between two patient groups (e.g. patients with
+and without a symptom) at every vertex, grayordinate or voxel, and returns Bayes factors.
+The file type is detected from the extension: metric (`.func.gii`, `.shape.gii`),
+CIFTI (`.dscalar.nii`) or volume (`.nii`, `.nii.gz`). Requires only Workbench and awk.
+```
+$ bcil_blsm.sh AOS_freq.func.gii DYS_freq.func.gii 2 2 out --mask cortex.func.gii
+```
+Inputs are the lesion frequency maps of the two groups (proportions or counts) and the
+number of patients in each group. Outputs are the two-sided (`BF10`) and one-sided
+(`BFplus`: group A more often lesioned; `BFminus`: group B more often lesioned) Bayes
+factors, their log10, and a descriptive concordance map. The model uses uniform Beta(1,1)
+priors on each group's lesion probability, which is the default Gunel-Dickey Bayes factor
+under independent multinomial sampling (Jamil et al. 2017). BF > 3 is conventionally read as
+moderate evidence. A Bayes factor compares lesion frequency between groups; it is not the
+probability that a function is located at an element. Run without arguments for details,
+or with `--table-only` to print the Bayes factor for every combination of counts.
+
 ## References
 
 If you use these tools, please cite:
@@ -102,3 +121,14 @@ If you use these tools, please cite:
   effects of white matter hyperintensities on cortical surface analyses.
   *NeuroImage*. 2023;281:120377.
   doi:[10.1016/j.neuroimage.2023.120377](https://doi.org/10.1016/j.neuroimage.2023.120377)
+
+- For Bayesian lesion-symptom mapping (`bcil_blsm.sh`), the Bayes factor used:
+  Jamil T, Ly A, Morey RD, Love J, Marsman M, Wagenmakers EJ. Default "Gunel and Dickey"
+  Bayes factors for contingency tables. *Behavior Research Methods*. 2017;49:638-652.
+  doi:[10.3758/s13428-016-0739-8](https://doi.org/10.3758/s13428-016-0739-8)
+
+## License
+
+MIT License; see [LICENSE](LICENSE). Files whose header states a different license
+(e.g. those containing material derived from the Human Connectome Project) are
+distributed under that license.

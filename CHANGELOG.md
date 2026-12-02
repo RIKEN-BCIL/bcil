@@ -5,6 +5,18 @@ Repository tags follow the version the scripts report. `bin/hcppipe_qc`,
 tagged v1.2.0. The only earlier tag, v0.1.1 (2022-09-26), predates that
 convention and is not referenced anywhere; 1.0.0 and 1.1.0 were never tagged.
 
+## Unreleased
+
+### Added
+
+- **`bcil_blsm.sh` 1.0 — Bayesian lesion-symptom mapping.** Vertex-, grayordinate- or
+  voxel-wise Bayes factors comparing lesion frequency between two patient groups, for
+  metric (`.func.gii`), CIFTI (`.dscalar.nii`) and volume (`.nii`, `.nii.gz`) inputs, with
+  an optional mask of the same type. Uniform Beta(1,1) priors (default Gunel-Dickey Bayes
+  factor, independent multinomial sampling). The Bayes factor for each combination of
+  lesion counts is computed in closed form in awk; `wb_command` math assigns the values.
+  Elements lesioned in no patient, and elements outside the mask, are 0.
+
 ## v1.2.0 (2026-10-18)
 
 First tagged release since v0.1.1 (2022-09-26). Covers 89 commits.
