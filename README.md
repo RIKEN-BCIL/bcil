@@ -127,6 +127,13 @@ If you use these tools, please cite:
   Bayes factors for contingency tables. *Behavior Research Methods*. 2017;49:638-652.
   doi:[10.3758/s13428-016-0739-8](https://doi.org/10.3758/s13428-016-0739-8)
 
+- For Bayesian lesion-deficit inference with Bayes factor mapping (the approach that
+  `bcil_blsm.sh` applies to surface, CIFTI and volume data):
+  Sperber C, Gallucci L, Smaczny S, Umarova R. Bayesian lesion-deficit inference with
+  Bayes factor mapping: key advantages, limitations, and a toolbox. *NeuroImage*.
+  2023;271:120008.
+  doi:[10.1016/j.neuroimage.2023.120008](https://doi.org/10.1016/j.neuroimage.2023.120008)
+
 ## License
 
 MIT License; see [LICENSE](LICENSE). Files whose header states a different license

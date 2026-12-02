@@ -43,7 +43,8 @@ cat <<EOF
 
  Model (per vertex/grayordinate/voxel), uniform Beta(1,1) priors on each group's lesion
  probability; the default Gunel-Dickey Bayes factor under independent multinomial
- sampling (Jamil et al. 2017, Behav Res Methods 49:638-652):
+ sampling [1]. One-sided Bayes factors from the posterior probability of the direction [2].
+ A Bayesian alternative to frequentist lesion-symptom mapping in the sense of [3]:
    BF10  : p_A != p_B vs p_A = p_B (two-sided)
    BF+0  : p_A >  p_B vs p_A = p_B (one-sided; BF for group A, e.g. BF(AOS))
    BF-0  : p_A <  p_B vs p_A = p_B (one-sided; BF for group B, e.g. BF(DYS))
@@ -57,6 +58,16 @@ cat <<EOF
  BF < 1/3 (log10 < -0.48) = moderate evidence for equal frequency. A Bayes factor compares
  lesion frequency between groups; it is NOT the probability that a function is located at
  an element. With nA = nB = 2, BF+0 ranges from 0.33 to 6.33.
+
+ References
+  [1] Jamil T, Ly A, Morey RD, Love J, Marsman M, Wagenmakers EJ. Default "Gunel and Dickey"
+      Bayes factors for contingency tables. Behav Res Methods. 2017;49:638-652.
+      doi:10.3758/s13428-016-0739-8
+  [2] Morey RD, Wagenmakers EJ. Simple relation between Bayesian order-restricted and
+      point-null hypothesis tests. Stat Probab Lett. 2014;92:121-124.
+  [3] Sperber C, Gallucci L, Smaczny S, Umarova R. Bayesian lesion-deficit inference with
+      Bayes factor mapping: key advantages, limitations, and a toolbox. NeuroImage.
+      2023;271:120008. doi:10.1016/j.neuroimage.2023.120008
 
 EOF
 exit 1
